@@ -1,0 +1,201 @@
+    1  mkdir dir-368929
+    2  sudo useradd -u 5501 user1
+    3  sudo useradd -u 5502 user2
+    4  qwerty
+    5  sudo useradd -u 5503 user3
+    6  sudo groupadd project
+    7  sudo usermode -aG project user1
+    8  sudo usermod -aG project user1
+    9  sudo usermod -aG project user2
+   10  sudo usermod -aG project user3
+   11  sudo chown :project dir-368929
+   12  sudo chmod 2770 dir-368929
+   13  ls -ld dir-368929
+   14  sudo groupadd -g 4444 curators 
+   15  sudo useradd curator1
+   16  sudo useradd curator2
+   17  sudo usermod -aG curators curator1
+   18  sudo usermod -aG curators curator2
+   19  sudo setfacl -R -m g:curators:rx dir-368929
+   20  sudo setfacl -R -d -m g:curators:rx dir-368929
+   21  getfacl dir-368929
+   22  sudo setfacl -R -m o:--- dir-368929
+   23  sudo setfacl -R -d -m o:--- dir-368929
+   24  ls -ld dir-368929
+   25  getfacl dir-368929
+   26  history > report.txt
+   27  cat /etc/passwd >> report.txt
+   28  cat /etc/group >> report.txt
+   29  cat report.txt
+   30  cd 
+   31  cd /media/sergey/VBox_GAs_7.0.10~
+   32  cd /media/sergey/VBox_GAs_7.0.10
+   33  sudo chmod +x VBoxLinuxAdditions.run 
+   34  sudo ./VBoxLinuxAdditions.run 
+   35  sudo apt-get install gcc make perl
+   36  sudo ./VBoxLinuxAdditions.run 
+   37  cd /media/sergey/VBox_GAs_7.0.10
+   38  sudo ./VBoxLinuxAdditions.run 
+   39  sudo ./VBoxLinuxAdditions-amd64.run 
+   40  sudo ./VBoxWindowsAdditions-amd64.run 
+   41  sudo apt update 
+   42  sudo apt install build-essential dkms linux-headers-$(uname -r)
+   43  sudo sh ./VBoxLinuxAdditions.run 
+   44  sudo modprobe vboxguest
+   45  sudo modprobe vboxsf
+   46  ip link show
+   47  ip a
+   48  ls /etc/netplan/
+   49  sudo ./VBoxLinuxAdditions,ru
+   50  sudo ./VBoxLinuxAdditions.run
+   51  cd /media/sergey/VBox_GAs_7.0.10
+   52  sudo ./VBoxLinuxAdditions.run
+   53  cat /var/log/vboxadd-setup.log
+   54  ls /media
+   55  cd
+   56  ls /media
+   57  sudo apt install virtualbox-guest-utils virtualbox-guest-x11
+   58  sudo reboot
+   59  cd /media/sergey/VBox_GAs_7.0.10
+   60  sudo ./VBoxLinuxAdditions.run
+   61  sudo /sbin/rcvboxadd quicksetup all
+   62  cat /var/log/vboxadd-setup.log
+   63  sudo apt install -y virtualbox-guest-utils virtualbox-guest-dkms 
+   64  cd
+   65  sudo apt install -y virtualbox-guest-utils virtualbox-guest-dkms 
+   66  sudo apt update
+   67  apt list --upgradable 
+   68  sudo apt upgrade -y 
+   69  sudo reboot
+   70  cd /media/sergey/VBox_GAs_7.2.6
+   71  sudo ./VBoxLinuxAdditions.run
+   72  cat /var/log/vboxadd-setup.log
+   73  sudo reboot
+   74  lsmod grep vbox
+   75  lsmod
+   76  grep vbox
+   77  ip link show
+   78  ls /etc/netplan/
+   79  cat /etc/netplan/01-network-manager-all.yaml
+   80  cat /etc/netplan/50-cloud-init.yaml
+   81  sudo cat /etc/netplan/50-cloud-init.yaml
+   82  nmcli connection show
+   83  sudo bash -c 'echo "network: {config: disabled}" > /etc/cloud/cloud.cfg.d/99-disable-network.cfg'
+   84  sudo nmcli connection modify "netplan-enp0s3"   ipv4.method manual   ipv4.addresses 192.168.1.100/24   ipv4.gateway 192.168.1.1   ipv4.dns "8.8.8.8 8.8.4.4"
+   85  sudo nmcli connection down "netplan-enp0s3"
+   86  sudo nmcli connection up "netplan-enp0s3"
+   87  ip a show enp0s3
+   88  ip route show default
+   89  sudo hostnamectl set-hostname mephi-2026.domain.local
+   90  sudo nano /etc/hosts
+   91  hostnamectl
+   92  ping -c 4 8.8.8.8 > /tmp/network_check.txt
+   93  ping -c 4 192.168.1.1 >> /tmp/network_check.txt
+   94  cat /tmp/network_check.txt
+   95  sudo poweroff
+   96  ping -c 4 8.8.8.8 > /tmp/network_check.txt
+   97  ping -c 4 192.168.1.1 >> /tmp/network_check.txt
+   98  cat /tmp/network_check.txt
+   99  cp /tmp/network_check.txt ~/network_check.txt
+  100  sudo apt update
+  101  sudo apt install -y nginx tcpdump libcap-ng-utils
+  102  nginx -v
+  103  tcpdump --version
+  104  getcap --version
+  105  cd /tmp
+  106  apt download tcpdump
+  107  sudo dpkg -i /tmp/tcpdump_*.deb
+  108  dpkg -l | grep tcpdump
+  109  sudo poweroff
+  110  lsblk
+  111  sudo fdisk /dev/sdb
+  112  lsblk /dev/sdb
+  113  sudo mkfs.ext4 -L MEPHI_DATA /dev/sdb1
+  114  sudo blkid /dev/sdb1
+  115  sudo mkdir -p /data/mephi-web
+  116  sudo nano /etc/fstab
+  117  sudo mount -a
+  118  sudo systemctl daemon-reload
+  119  sudo mount -a
+  120  df -h /data/mephi-web
+  121  sudo systemctl start nginx
+  122  sudo systemctl enable nginx
+  123  sudo systemctl status nginx
+  124  journalctl -u nginx --since "5 minutes ago" > /tmp/nginx_recent_logs.txt
+  125  cat /tmp/nginx_recent_logs.txt
+  126  cp /tmp/nginx_recent_logs.txt ~/nginx_recent_logs.txt
+  127  sudo cat /etc/fstab > ~/fstab.txt
+  128  ls ~/
+  129  sudo useradd -m -s /bin/bash mephi-admin
+  130  echo "mephi-admin:P@ssw0rd2026" | sudo chpasswd
+  131  sudo groupadd mephi-devs
+  132  sudo usermod -aG mephi-devs mephi-admin
+  133  sudo chown mephi-admin:mephi-devs /data/mephi-web
+  134  sudo chmod 2775 /data/mephi-web
+  135  ls -la /data/
+  136  id mephi-admin
+  137  ls -la /data/mephi-web > ~/permissions.txt
+  138  echo "---" >> ~/permissions.txt
+  139  stat /data/mephi-web >> ~/permissions.txt
+  140  id mephi-admin > ~/users_groups.txt
+  141  echo "---" >> ~/users_groups.txt
+  142  getent group mephi-devs >> ~/users_groups.txt
+  143  sudo apt install -y selinux-basics selinux-policy-default auditd
+  144  sudo selinux-activate
+  145  sudo reboot
+  146  sestatus
+  147  sudo setenforce 1
+  148  sestatus
+  149  ls -la /usr/sbin/tcpdump
+  150  which tcpdump
+  151  sudo chmod u-s /usr/bin/tcpdump
+  152  qwerty
+  153  sudo chmod u-s /usr/bin/tcpdump
+  154  sudo setcap cap_net_raw,cap_net_admin+ep /usr/bin/tcpdump
+  155  getcap /usr/bin/tcpdump
+  156  sudo -u mephi-admin tcpdump --help
+  157  getcap /usr/bin/tcpdump > ~/tcpdump_capabilities.txt
+  158  sestatus
+  159  ls /tmp/tcpdump*.deb
+  160  sestatus > ~/selinux_status.txt
+  161  sudo apt install -y policycoreutils python3-semanage
+  162  sudo semanage fcontext -a -t httpd_sys_content_t "/data/mephi-web(/.*)?"
+  163  ls -Z /data/mephi-web
+  164  sudo chcon -Rt httpd_sys_content_t /data/mephi-web
+  165  ls -Z /data/mephi-web
+  166  ls -Zd /data/mephi-web
+  167  ls -Zd /data/mephi-web > ~/file_contexts.txt
+  168  cat ~/file_contexts.txt
+  169  sudo nano /etc/ssh/denied_users
+  170  sudo nano /etc/pam.d/sshd
+  171  sudo nano /etc/pam.d/login
+  172  sudo nano /etc/ssh/sshd_config
+  173  which sshd
+  174  sudo systemctl status ssh
+  175  sudo apt install -y openssh-server
+  176  sudo nano /etc/ssh/sshd_config
+  177  sudo systemctl restart sshd
+  178  sudo systemctl restart ssh
+  179  sudo systemctl status ssh
+  180  su - mephi-admin
+  181  sudo chown mephi-admin:mephi-devs /data/mephi-web
+  182  sudo chmod 2775 /data/mephi-web
+  183  ls -la /data/
+  184  su - mephi-admin
+  185  sudo nano /etc/nginx/sites-available/default
+  186  sudo nginx -t
+  187  sudo systemctl restart nginx
+  188  curl http://localhost > ~/curl_output.txt
+  189  sudo apt install -y curl
+  190  curl http://localhost > ~/curl_output.txt
+  191  curl http://192.168.1.100 >> ~/curl_output.txt
+  192  cat ~/curl_output.txt
+  193  ls -la /data/mephi-web > ~/permissions.txt
+  194  stat /data/mephi-web >> ~/permissions.txt
+  195  cp /data/mephi-web/index.html ~/index.html
+  196  ls /tmp/tcpdump*.deb
+  197  cd /tmp
+  198  apt download tcpdump
+  199  ls /tmp/tcpdump*.deb
+  200  cp /tmp/tcpdump*.deb ~/tcpdump.deb
+  201  history > ~/project_history.txt
